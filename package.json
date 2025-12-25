@@ -1,0 +1,39 @@
+{
+    "name": "caddy-duckdns-manager",
+    "version": "1.0.0",
+    "description": "Caddy & DuckDNS Manager Desktop App",
+    "main": "electron/main.js",
+    "scripts": {
+        "start": "concurrently \"npm run dev:frontend\" \"npm run dev:electron\"",
+        "dev:frontend": "cd frontend && npm run dev",
+        "dev:electron": "wait-on http://localhost:5173 && electron .",
+        "build:frontend": "cd frontend && npm run build",
+        "dist": "npm run build:frontend && electron-builder",
+        "pack": "electron-builder --dir"
+    },
+    "build": {
+        "appId": "com.caddy.duckdns.manager",
+        "productName": "CaddyDuckManager",
+        "files": [
+            "electron/**/*",
+            "frontend/dist/**/*",
+            "package.json"
+        ],
+        "directories": {
+            "output": "dist"
+        },
+        "win": {
+            "target": "nsis",
+            "icon": "icon.png"
+        }
+    },
+    "dependencies": {
+        "axios": "^1.6.0"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "electron": "^28.0.0",
+        "electron-builder": "^24.9.1",
+        "wait-on": "^7.2.0"
+    }
+}

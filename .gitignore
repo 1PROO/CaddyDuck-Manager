@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Production Build
+dist/
+frontend/dist/
+
+# Configuration (Sensitive / Local)
+config.json
+Caddyfile
+caddy.exe
+*.log
+
+# IDEs
+.vscode/
+.idea/
+
+# OS Files
+Thumbs.db
+.DS_Store
